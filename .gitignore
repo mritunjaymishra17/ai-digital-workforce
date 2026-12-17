@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Build output & TypeScript incremental cache
+dist/
+*.tsbuildinfo
+
+# Local environment overrides
+.env
+.env.local
+.env.*.local
+
+# OS & editor files
+.DS_Store
+Thumbs.db
