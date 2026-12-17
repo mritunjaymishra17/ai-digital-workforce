@@ -199,6 +199,7 @@ export function FinalReportView({ report, onNewBrief }: FinalReportViewProps) {
           <BudgetMetricsSection
             metrics={report.budgetMetrics}
             totalBudget={report.brief.budgetInr}
+            className="rounded-xl bg-slate-50/50 p-6 border border-slate-100/50"
           />
 
           <StrategySections
@@ -206,18 +207,24 @@ export function FinalReportView({ report, onNewBrief }: FinalReportViewProps) {
             pricing={report.pricing}
             channels={report.channels}
             launchPeriodDays={report.brief.launchPeriodDays}
+            className="rounded-xl bg-white p-6 border border-slate-100/50"
           />
 
-          <RiskMitigationSection risks={report.risks} />
+          <RiskMitigationSection risks={report.risks} className="rounded-xl bg-white p-6 border border-slate-100/50" />
 
           <MarketResearchSection
             competitors={report.competitors}
             customerNeeds={report.customerNeeds}
             successCriteria={report.successCriteria}
             missingInformation={report.missingInformation}
+            className="rounded-xl bg-slate-50/50 p-6 border border-slate-100/50"
           />
 
-          <FactsAssumptionsGrid facts={report.facts} assumptions={report.assumptions} />
+          <FactsAssumptionsGrid
+            facts={report.facts}
+            assumptions={report.assumptions}
+            className="rounded-xl bg-white p-6 border border-slate-100/50"
+          />
         </div>
       )}
     </div>

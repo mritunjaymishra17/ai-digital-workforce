@@ -78,14 +78,15 @@ export function PipelineStepper({
             <button
               key={step.id}
               type="button"
+              aria-current={isActive ? 'step' : undefined}
               disabled={!isClickable}
               onClick={() => isClickable && onNavigate(step.id)}
-              className={`group relative flex items-center gap-3 rounded-2xl border p-3.5 text-left transition-all duration-200 ${
+              className={`group relative flex items-center gap-3 rounded-2xl border p-3.5 text-left transition-all duration-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 ${
                 isActive
-                  ? 'border-indigo-500/60 bg-white shadow-md shadow-indigo-500/10 ring-2 ring-indigo-500/15'
+                  ? 'border-indigo-500/60 bg-indigo-50 shadow-md shadow-indigo-500/10 ring-2 ring-indigo-500/15 text-slate-900'
                   : isCompleted
-                    ? 'border-emerald-200/90 bg-white/90 hover:border-emerald-300'
-                    : 'border-slate-200/80 bg-white/60 opacity-75'
+                    ? 'border-emerald-200/90 bg-white/90 hover:border-emerald-300 text-slate-800'
+                    : 'border-slate-200/80 bg-white/60 opacity-75 text-slate-600'
               } ${isClickable ? 'cursor-pointer' : 'cursor-default'}`}
             >
               <div
