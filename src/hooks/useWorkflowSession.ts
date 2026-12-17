@@ -253,7 +253,7 @@ export function useWorkflowSession() {
           return;
         }
 
-        const hydratedBrief = hydrateBriefFromStatus(statusRes, brief);
+        const hydratedBrief = hydrateBriefFromStatus(statusRes, EMPTY_BRIEF);
         setBrief(hydratedBrief);
 
         if (statusRes.status === 'awaiting_approval') {
@@ -285,7 +285,7 @@ export function useWorkflowSession() {
         setStage('brief');
       }
     },
-    [brief, connection, saveReportToHistory, startStatusPolling, stopPolling]
+    [connection, saveReportToHistory, startStatusPolling, stopPolling]
   );
 
   const submitBrief = useCallback(
@@ -431,6 +431,7 @@ export function useWorkflowSession() {
     currentRunIdRef.current = null;
     latestResultRef.current = undefined;
     setPolling(null);
+    setBrief(EMPTY_BRIEF);
     setStage('brief');
     setMissingPrompt(null);
     setAuditReview(null);

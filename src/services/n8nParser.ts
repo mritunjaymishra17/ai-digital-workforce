@@ -125,12 +125,28 @@ export function hydrateBriefFromStatus(
   currentBrief: ClientBrief
 ): ClientBrief {
   const budgetFromAnalysis = statusRes.result?.analysis?.budget_inr;
+  const factsText = normalizeStringList(statusRes.result?.research?.verified_facts).join(' ');
+
+  let inferredPrice = currentBrief.sellingPriceInr;
+  if (inferredPrice === null && factsText) {
+    const priceMatch = factsText.match(/selling price[^0-9]*(?:INR|₹)?\s*([\d,]+)/i);
+    if (priceMatch) inferredPrice = parseNumericValue(priceMatch[1]);
+  }
+
+  let inferredDays = currentBrief.launchPeriodDays;
+  if (inferredDays === null && factsText) {
+    const daysMatch = factsText.match(/(\d+)\s*days/i);
+    if (daysMatch) inferredDays = parseNumericValue(daysMatch[1]);
+  }
+
   return {
     ...currentBrief,
     title: currentBrief.title.trim() || statusRes.title || 'AI Digital Workforce Strategy',
     budgetInr:
       currentBrief.budgetInr ??
       (typeof budgetFromAnalysis === 'number' ? budgetFromAnalysis : null),
+    sellingPriceInr: inferredPrice,
+    launchPeriodDays: inferredDays,
   };
 }
 
