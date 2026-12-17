@@ -5,8 +5,10 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, '.', '');
   const n8nTarget = env.VITE_N8N_TARGET || 'https://mritunjay17.app.n8n.cloud';
+  const basePath = env.VITE_BASE_PATH || '/';
 
   return {
+    base: basePath,
     plugins: [react(), tailwindcss()],
     server: {
       port: 5173,
