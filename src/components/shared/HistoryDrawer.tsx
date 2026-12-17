@@ -1,4 +1,5 @@
-import { ArrowUpRight, FileText, Trash2, X } from 'lucide-react';
+import { AlertTriangle, ArrowUpRight, FileText, Trash2, X } from 'lucide-react';
+import { useState } from 'react';
 import type { SavedSession } from '../../types/workflow';
 import { formatINR } from '../../utils/formatters';
 
@@ -17,11 +18,36 @@ export function HistoryDrawer({
   onDelete,
   onClose,
 }: HistoryDrawerProps) {
+  const [deleteId, setDeleteId] = useState<string | null>(null);
+
   if (!isOpen) return null;
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-slate-900/40 backdrop-blur-xs">
       <div className="flex h-full w-full max-w-md flex-col bg-white shadow-2xl">
+        {/* Delete Confirmation Modal */}
+        {deleteId && (
+          <div className="absolute inset-0 z-10 flex items-center justify-center bg-white/80 backdrop-blur-sm p-6">
+            <div className="w-full rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
+              <div className="flex items-center gap-3 text-rose-600">
+                <AlertTriangle className="h-6 w-6" />
+                <h3 className="text-lg font-bold">Delete Report?</h3>
+              </div>
+              <p className="mt-2 text-sm text-slate-600">This action cannot be undone. Are you sure you want to permanently remove this strategy report?</p>
+              <div className="mt-6 flex gap-3">
+                <button
+                  onClick={() => setDeleteId(null)}
+                  className="flex-1 rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                >Cancel</button>
+                <button
+                  onClick={() => { onDelete(deleteId); setDeleteId(null); }}
+                  className="flex-1 rounded-xl bg-rose-600 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-700"
+                >Delete Report</button>
+              </div>
+            </div>
+          </div>
+        )}
+
         <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4">
           <div>
             <h2 className="font-display text-base font-bold text-slate-900">
@@ -42,12 +68,21 @@ export function HistoryDrawer({
 
         <div className="flex-1 space-y-3 overflow-y-auto p-5">
           {history.length === 0 ? (
-            <div className="flex h-48 flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 p-6 text-center">
-              <FileText className="h-8 w-8 text-slate-300" />
-              <p className="mt-2 text-sm font-semibold text-slate-600">No saved reports yet</p>
-              <p className="mt-1 text-xs text-slate-400">
-                Complete a workflow run and approve the final report to save it here.
-              </p>
+            <div className="flex h-48 flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 p-6 text-center space-y-4">
+              <div className="h-12 w-12 rounded-3xl border border-slate-300 bg-slate-50 flex items-center justify-center mb-4">
+                <FileText className="h-6 w-6 text-slate-400" />
+              </div>
+              <h3 className="text-xl font-display font-bold text-slate-900">No saved reports yet</h3>
+              <p className="text-slate-600 text-base">Complete a workflow run and approve the final report to save it here.</p>
+              <div className="flex gap-3">
+                <button
+                  type="button"
+                  onClick={() => setIsHistoryOpen(true)}
+                  className="flex-1 rounded-xl border border-indigo-600 px-4 py-2 text-sm font-semibold text-indigo-600 hover:bg-indigo-50 transition-colors"
+                >
+                  Start First Workflow
+                </button>
+              </div>
             </div>
           ) : (
             history.map((item) => (
@@ -90,7 +125,7 @@ export function HistoryDrawer({
 
                   <button
                     type="button"
-                    onClick={() => onDelete(item.id)}
+                    onClick={() => setDeleteId(item.id)}
                     aria-label="Delete saved report"
                     className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
                   >

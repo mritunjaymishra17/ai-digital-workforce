@@ -1,5 +1,6 @@
 import { AlertCircle, X } from 'lucide-react';
 import { useState } from 'react';
+import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts';
 import { ClientBriefForm } from './components/brief/ClientBriefForm';
 import { MissingDetailsModal } from './components/brief/MissingDetailsModal';
 import { Header } from './components/layout/Header';
@@ -47,6 +48,20 @@ export function App() {
   const [isGuideOpen, setIsGuideOpen] = useState(false);
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
 
+  // Keyboard shortcuts for accessibility and power users
+  useKeyboardShortcuts({
+    // Escape key closes open modals
+    Escape: () => {
+      if (isHistoryOpen) setIsHistoryOpen(false);
+      else if (isGuideOpen) setIsGuideOpen(false);
+      else if (isSettingsOpen) setIsSettingsOpen(false);
+    },
+    // Cmd+/ (Mac) / Ctrl+/ (Windows) opens help overlay
+    '/': () => {
+      setIsGuideOpen(true);
+    },
+  }, true);
+
   return (
     <div className="min-h-screen text-slate-900">
       <Header
@@ -58,7 +73,7 @@ export function App() {
         onResetHome={resetWorkflow}
       />
 
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <main className="mx-auto max-w-7xl px-6 py-8 sm:px-8 lg:px-8">
         <PipelineStepper
           currentStage={stage}
           hasReview={Boolean(auditReview)}
@@ -67,7 +82,7 @@ export function App() {
         />
 
         {error && (
-          <div className="mb-6 flex items-start justify-between gap-3 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3.5 text-sm text-rose-800 shadow-xs">
+          <div className="mb-6 sticky top-0 z-40 flex items-start justify-between gap-3 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3.5 text-sm text-rose-800 shadow-lg shadow-rose-500/20">
             <div className="flex items-start gap-2.5">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
               <div>

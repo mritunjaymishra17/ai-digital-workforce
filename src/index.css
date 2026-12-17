@@ -1,14 +1,34 @@
+/**
+ * Design Tokens for AI Digital Workforce
+ * This file centralizes brand identity and system scales.
+ */
+
 @import "tailwindcss";
 
-@layer base {
-  :root {
-    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-    --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-  }
+@theme {
+  /* Brand Colors */
+  --color-brand-primary: #4f46e5;   /* Indigo 600 */
+  --color-brand-secondary: #7c3aed; /* Violet 600 */
+  --color-brand-accent: #059669;    /* Emerald 600 */
 
+  /* Typography Scale */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Spacing Scale (4px base) */
+  --spacing-1: 0.25rem;  /* 4px */
+  --spacing-2: 0.5rem;   /* 8px */
+  --spacing-3: 0.75rem;  /* 12px */
+  --spacing-4: 1rem;     /* 16px */
+  --spacing-6: 1.5rem;   /* 24px */
+  --spacing-8: 2rem;     /* 32px */
+  --spacing-12: 3rem;    /* 48px */
+}
+
+@layer base {
   body {
-    font-family: var(--font-sans);
+    @apply font-sans text-slate-900;
     background-image:
       radial-gradient(at 15% 5%, rgba(99, 102, 241, 0.08) 0px, transparent 45%),
       radial-gradient(at 85% 15%, rgba(139, 92, 246, 0.07) 0px, transparent 45%),
@@ -17,67 +37,24 @@
   }
 
   h1, h2, h3, .font-display {
-    font-family: var(--font-display);
-  }
-
-  code, pre, .font-mono {
-    font-family: var(--font-mono);
+    @apply font-display;
   }
 }
 
-/* 3D Flashcard Flip Utilities */
-.perspective-1200 {
-  perspective: 1200px;
-}
-
-.preserve-3d {
-  transform-style: preserve-3d;
-}
-
-.backface-hidden {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-
-.rotate-y-180 {
-  transform: rotateY(180deg);
-}
-
-/* Smooth subtle card shimmer & entrance */
-@keyframes floatSlow {
-  0%, 100% {
-    transform: translateY(0px);
+/* Reusable Component Variants */
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-white
+           bg-gradient-to-br from-indigo-600 to-violet-600 shadow-md shadow-indigo-500/25
+           hover:from-indigo-700 hover:to-violet-700 transition-all;
   }
-  50% {
-    transform: translateY(-4px);
-  }
-}
 
-@keyframes fadeSlideUp {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-slate-700
+           bg-white border border-slate-200 shadow-sm hover:bg-slate-50 hover:border-slate-300 transition-colors;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
 
-.animate-fade-slide-up {
-  animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.animate-float-slow {
-  animation: floatSlow 3.5s ease-in-out infinite;
-}
-
-/* Print optimization for Final Report export */
-@media print {
-  body {
-    background: #ffffff !important;
-  }
-  .no-print {
-    display: none !important;
+  .card {
+    @apply rounded-2xl border border-slate-200 bg-white shadow-sm;
   }
 }

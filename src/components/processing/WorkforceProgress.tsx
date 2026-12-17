@@ -65,49 +65,47 @@ export function WorkforceProgress({
 
   return (
     <div className="animate-fade-slide-up mx-auto max-w-2xl">
-      <div className="overflow-hidden rounded-3xl border border-indigo-100 bg-white p-8 shadow-xl shadow-indigo-500/5">
+      <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white p-8 shadow-2xl shadow-slate-200/50">
         <div className="flex flex-col items-center text-center">
-          <div className="relative mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-lg shadow-indigo-500/30">
-            <Sparkles className="h-8 w-8 animate-pulse" />
+          <div className="relative mb-6 flex h-20 w-20 items-center justify-center rounded-3xl bg-slate-900 text-white shadow-xl shadow-slate-900/20">
+            <Sparkles className="h-10 w-10 animate-pulse text-indigo-400" />
+            <div className="absolute -right-1 -top-1 h-5 w-5 rounded-full bg-emerald-500 ring-2 ring-white" />
           </div>
 
-          <span className="rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-indigo-700">
-            {mode === 'live' ? 'Live n8n Cloud Execution' : 'Interactive Demo Simulation'}
+          <span className="rounded-full border border-slate-200 bg-slate-50 px-4 py-1 text-[10px] font-bold uppercase tracking-widest text-slate-500">
+            {mode === 'live' ? 'Live Execution' : 'Demo Simulation'}
           </span>
 
-          <h2 className="mt-3 font-display text-2xl font-bold text-slate-900">
+          <h2 className="mt-4 font-display text-2xl font-extrabold text-slate-900 tracking-tight">
             {isExporting
-              ? 'Confirming Approval & Building Flashcards...'
-              : 'AI Digital Workforce is Analyzing Your Brief'}
+              ? 'Finalizing Strategy Report...'
+              : 'Workforce Analysis In Progress'}
           </h2>
-          <p className="mt-1.5 max-w-md text-sm text-slate-500">
+          <p className="mt-2 max-w-sm text-sm text-slate-600 leading-relaxed">
             {isExporting
-              ? 'Sending human approval to n8n and generating your interactive flashcard strategy report.'
-              : `Running multi-agent analysis for "${title || 'Business Assignment'}".`}
+              ? 'Committing approval to workflow and building your interactive strategy dashboard.'
+              : `Analyzing "${title || 'Business Assignment'}" across multi-agent streams.`}
           </p>
         </div>
 
-        {/* Live n8n Polling Telemetry Bar */}
+        {/* Live n8n Polling Telemetry */}
         {polling && !isExporting && (
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-emerald-200 bg-emerald-50/70 px-4 py-3 text-xs">
-            <div className="flex items-center gap-2 font-medium text-emerald-900">
-              <Activity className="h-4 w-4 animate-pulse text-emerald-600" />
-              <span>
-                Run ID: <code className="font-mono font-bold">{polling.runId}</code>
-              </span>
+          <div className="mt-8 grid grid-cols-1 gap-2 rounded-2xl bg-indigo-50/50 p-4 border border-indigo-100">
+            <div className="flex items-center justify-between text-xs">
+               <span className="font-semibold text-indigo-900 flex items-center gap-2">
+                 <Activity className="h-3.5 w-3.5 animate-pulse text-indigo-600" />
+                 Running Stream: {polling.runId}
+               </span>
+               <span className="font-mono font-bold text-indigo-700">{elapsedSec}s</span>
             </div>
-            <div className="flex items-center gap-3 font-mono text-[11px] text-emerald-800">
-              <span>Status: {polling.lastStatus}</span>
-              <span>•</span>
-              <span>Poll #{polling.attempt}</span>
-              <span>•</span>
-              <span>{elapsedSec}s elapsed</span>
+            <div className="h-1.5 w-full overflow-hidden rounded-full bg-indigo-200/50">
+               <div className="h-full bg-indigo-600 animate-pulse rounded-full" style={{ width: `${Math.min((activeStep + 1) * 25, 100)}%` }} />
             </div>
           </div>
         )}
 
         {!isExporting ? (
-          <div className="mt-6 space-y-3">
+          <div className="mt-8 space-y-3">
             {PROCESSING_STEPS.map((step, idx) => {
               const Icon = step.icon;
               const isDone = idx < activeStep;
@@ -116,43 +114,43 @@ export function WorkforceProgress({
               return (
                 <div
                   key={step.label}
-                  className={`flex items-center gap-3.5 rounded-2xl border p-3.5 transition-all duration-300 ${
+                  className={`flex items-center gap-4 rounded-2xl border p-4 transition-all duration-500 ${
                     isCurrent
-                      ? 'border-indigo-300 bg-indigo-50/60 shadow-xs'
+                      ? 'border-indigo-200 bg-white shadow-md shadow-indigo-100'
                       : isDone
-                        ? 'border-emerald-200 bg-emerald-50/40'
-                        : 'border-slate-100 bg-slate-50/60 opacity-60'
+                        ? 'border-emerald-100 bg-emerald-50/30'
+                        : 'border-slate-100 bg-slate-50/30 opacity-70'
                   }`}
                 >
                   <div
-                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
+                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${
                       isCurrent
-                        ? 'bg-indigo-600 text-white'
+                        ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-500/20'
                         : isDone
                           ? 'bg-emerald-500 text-white'
                           : 'bg-slate-200 text-slate-500'
                     }`}
                   >
                     {isDone ? (
-                      <Check className="h-4 w-4 stroke-[2.5]" />
+                      <Check className="h-5 w-5 stroke-[3]" />
                     ) : isCurrent ? (
-                      <Loader2 className="h-4 w-4 animate-spin" />
+                      <Loader2 className="h-5 w-5 animate-spin" />
                     ) : (
-                      <Icon className="h-4 w-4" />
+                      <Icon className="h-5 w-5" />
                     )}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs font-bold text-slate-900">{step.label}</p>
-                    <p className="text-xs text-slate-500">{step.detail}</p>
+                    <p className={`text-sm font-bold ${isCurrent ? 'text-indigo-900' : 'text-slate-900'}`}>{step.label}</p>
+                    <p className="text-xs text-slate-500 mt-0.5">{step.detail}</p>
                   </div>
                 </div>
               );
             })}
           </div>
         ) : (
-          <div className="mt-8 flex items-center justify-center gap-2.5 rounded-2xl border border-indigo-100 bg-indigo-50/60 px-4 py-4 text-xs font-semibold text-indigo-700">
-            <Loader2 className="h-4 w-4 animate-spin" />
-            <span>Finalizing approval via POST /workforce/approve...</span>
+          <div className="mt-8 flex items-center justify-center gap-3 rounded-2xl border border-indigo-100 bg-indigo-50/50 px-6 py-5 text-sm font-semibold text-indigo-800">
+            <Loader2 className="h-5 w-5 animate-spin" />
+            <span>Committing final strategy data...</span>
           </div>
         )}
 
